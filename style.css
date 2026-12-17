@@ -192,6 +192,10 @@ body {
   background-color: var(--dourado-acento);
   width: 125px;
 }
+.th-qtd {
+  background-color: #1f5c3e; /* Verde escuro para combinar com o layout */
+  color: #ffffff;
+}
 
 /* Linhas e Células */
 .clients-table tbody tr {
