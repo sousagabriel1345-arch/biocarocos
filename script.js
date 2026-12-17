@@ -216,9 +216,13 @@ function renderizarTabela() {
       tdDia.appendChild(divSwitch);
       tr.appendChild(tdDia);
     });
-     const tdQtd = document.createElement("td");
-      tdQtd.textContent = cliente.qtdKg || 0;
-      tr.appendChild(tdQtd);
+    // Coluna Qtd (kg) (editável ao clicar)
+    const tdQtd = document.createElement("td");
+    tdQtd.className = "cell-valor";
+    tdQtd.title = "Clique para editar a quantidade (kg)";
+    tdQtd.textContent = `${Number(cliente.qtdKg) || 0} kg`;
+    tdQtd.addEventListener("click", () => ativarEdicaoQtd(tdQtd, cliente.id));
+    tr.appendChild(tdQtd);
     
     // 8. Coluna Saldo (verde #084b24, editável ao clicar)
     const tdSaldo = document.createElement("td");
