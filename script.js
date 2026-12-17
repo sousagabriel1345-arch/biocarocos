@@ -31,6 +31,7 @@ const dadosIniciais = [
     divida: 0,
     saldo: 0,
     semana: { seg: false, ter: false, qua: false, qui: false, sex: false }
+    qtdKg:0,
   },
   {
     id: 2,
@@ -39,6 +40,7 @@ const dadosIniciais = [
     divida: 35,
     saldo: 55,
     semana: { seg: false, ter: false, qua: false, qui: true, sex: true }
+    qtdKg:0,
   },
   {
     id: 3,
@@ -47,6 +49,7 @@ const dadosIniciais = [
     divida: 0,
     saldo: 25,
     semana: { seg: false, ter: true, qua: true, qui: false, sex: true }
+    qtdKg:0,
   }
 ];
 
