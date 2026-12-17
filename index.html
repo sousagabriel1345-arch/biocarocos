@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioCaroço — Gestão de Clientes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Cabeçalho -->
+    <header class="topbar">
+      <div class="brand">
+        <!-- Logotipo SVG BioCaroço -->
+        <img src="logo-biocaroco.png" alt="Logo BioCaroço" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">BioCaroço</span>
+          <span class="brand-sub">Construção &amp; Sustentabilidade</span>
+        </div>
+      </div>
+
+      <h1 class="page-title">BioCaroço — Gestão de Clientes</h1>
+
+      <button id="btnAbrirModalAdd" class="btn-primary" type="button">
+        + Adicionar Clientes
+      </button>
+    </header>
+
+    <!-- Card da Tabela -->
+    <main class="table-card">
+      <div class="table-responsive">
+        <table class="clients-table">
+          <thead>
+            <tr>
+              <th class="th-dividas">Dívidas</th>
+              <th class="th-clientes">Clientes</th>
+              <th class="th-dia th-dia-claro">Segunda<small>Recolhimento</small></th>
+              <th class="th-dia th-dia-escuro">Terça<small>Recolhimento</small></th>
+              <th class="th-dia th-dia-claro">Quarta<small>Recolhimento</small></th>
+              <th class="th-dia th-dia-escuro">Quinta<small>Recolhimento</small></th>
+              <th class="th-dia th-dia-claro">Sexta<small>Recolhimento</small></th>
+              <th class="th-saldo">Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaCorpo">
+            <!-- Linhas geradas via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Adicionar Cliente -->
+  <div id="modalAdicionar" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tituloModalAdd">
+    <div class="modal-box">
+      <h2 id="tituloModalAdd">Adicionar Cliente</h2>
+      <form id="formAdicionarCliente">
+        <div class="form-group">
+          <label for="inputNome">Nome do Cliente</label>
+          <input type="text" id="inputNome" placeholder="Ex.: João Silva" required />
+        </div>
+        <div class="form-group">
+          <label for="inputEndereco">Endereço</label>
+          <input type="text" id="inputEndereco" placeholder="Ex.: Rua das Flores, 120" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCancelarAdd" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Opções do Cliente -->
+  <div id="modalOpcoesCliente" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tituloOpcoes">
+    <div class="modal-box">
+      <h2 id="tituloOpcoes">Dados do Cliente</h2>
+      <p class="client-detail"><strong>Nome:</strong> <span id="detalheNome"></span></p>
+      <p class="client-detail"><strong>Endereço:</strong> <span id="detalheEndereco"></span></p>
+      <div class="modal-actions">
+        <button type="button" id="btnFecharOpcoes" class="btn-secondary">Voltar</button>
+        <button type="button" id="btnSolicitarExclusao" class="btn-danger">Excluir Cadastro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Confirmação de Exclusão -->
+  <div id="modalConfirmarExclusao" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tituloConfirmacao">
+    <div class="modal-box">
+      <h2 id="tituloConfirmacao" class="text-danger">Confirmar Exclusão</h2>
+      <p class="confirm-message">
+        Tem certeza que deseja excluir o cadastro de <strong id="nomeExclusao"></strong>? Esta ação não pode ser desfeita.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btnVoltarExclusao" class="btn-secondary">Voltar</button>
+        <button type="button" id="btnSeguirExclusao" class="btn-danger">Seguir</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
