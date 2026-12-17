@@ -218,7 +218,7 @@ function renderizarTabela() {
     });
     // Coluna Qtd (kg) (editável ao clicar)
     const tdQtd = document.createElement("td");
-    tdQtd.className = "cell-valor";
+    tdQtd.className = "cell-valor valor-qtd";
     tdQtd.title = "Clique para editar a quantidade (kg)";
     tdQtd.textContent = `${Number(cliente.qtdKg) || 0} kg`;
     tdQtd.addEventListener("click", () => ativarEdicaoQtd(tdQtd, cliente.id));
