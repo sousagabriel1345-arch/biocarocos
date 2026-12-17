@@ -196,7 +196,9 @@ body {
   background-color: #1f5c3e; /* Verde escuro para combinar com o layout */
   color: #ffffff;
 }
-
+.valor-qtd {
+  color: #8b5a2b; /* Marrom dourado */
+}
 /* Linhas e Células */
 .clients-table tbody tr {
   background-color: #ffffff;
@@ -572,5 +574,40 @@ body {
   .empty-row {
     display: block !important;
     text-align: center;
+  }
+  /* Ordem dos itens dentro do card no celular:
+     1º Clientes | 2º Qtd (kg) | 3º Dívidas e Saldo | 4º Dias da semana */
+  .cell-cliente {
+    order: 1;
+  }
+
+  .valor-qtd {
+    order: 2;
+    background-color: #f6efe6; /* Fundo levemente amarronzado/dourado claro */
+    color: #8b5a2b;            /* Texto marrom dourado */
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .valor-qtd::before {
+    content: "Qtd (kg)";
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a67c52;
+  }
+
+  .valor-divida,
+  .valor-saldo {
+    order: 3;
+  }
+
+  .cell-dia {
+    order: 4;
   }
 }
