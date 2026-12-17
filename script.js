@@ -275,7 +275,45 @@ function ativarEdicaoValor(celula, clienteId, campo) {
     }
   });
 }
+// Edição inline de Quantidade (kg)
+function ativarEdicaoQtd(celula, clienteId) {
+  if (celula.querySelector("input")) return;
 
+  const cliente = clientes.find((c) => c.id === clienteId);
+  if (!cliente) return;
+
+  const valorAtual = Number(cliente.qtdKg) || 0;
+  celula.textContent = "";
+
+  const input = document.createElement("input");
+  input.type = "number";
+  input.step = "0.1";
+  input.min = "0";
+  input.className = "input-inline";
+  input.value = valorAtual;
+
+  celula.appendChild(input);
+  input.focus();
+  input.select();
+
+  const finalizarEdicao = (salvar) => {
+    if (salvar) {
+      const novoValor = parseFloat(input.value.replace(",", "."));
+      cliente.qtdKg = isNaN(novoValor) || novoValor < 0 ? 0 : novoValor;
+      salvarClientes();
+    }
+    celula.textContent = `${Number(cliente.qtdKg) || 0} kg`;
+  };
+
+  input.addEventListener("blur", () => finalizarEdicao(true));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      input.blur();
+    } else if (e.key === "Escape") {
+      finalizarEdicao(false);
+    }
+  });
+}
 // Fluxo: Adicionar Cliente
 btnAbrirModalAdd.addEventListener("click", () => {
   formAdicionarCliente.reset();
