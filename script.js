@@ -296,7 +296,8 @@ formAdicionarCliente.addEventListener("submit", (e) => {
     endereco,
     divida: 0,
     saldo: 0,
-    semana: { seg: false, ter: false, qua: false, qui: false, sex: false }
+    semana: { seg: false, ter: false, qua: false, qui: false, sex: false },
+    qtdKg: 0
   };
 
   clientes.push(novoCliente);
