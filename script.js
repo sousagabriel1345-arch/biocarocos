@@ -129,7 +129,7 @@ function renderizarTabela() {
   if (clientes.length === 0) {
     const trVazia = document.createElement("tr");
     trVazia.className = "empty-row";
-    trVazia.innerHTML = `<td colspan="8">Nenhum cliente cadastrado. Clique em "+ Adicionar Clientes" para começar.</td>`;
+    trVazia.innerHTML = `<td colspan="9">Nenhum cliente cadastrado. Clique em "+ Adicionar Clientes" para começar.</td>`;
     tabelaCorpo.appendChild(trVazia);
     return;
   }
@@ -216,7 +216,10 @@ function renderizarTabela() {
       tdDia.appendChild(divSwitch);
       tr.appendChild(tdDia);
     });
-
+     const tdQtd = document.createElement("td");
+      tdQtd.textContent = cliente.qtdKg || 0;
+      tr.appendChild(tdQtd);
+    
     // 8. Coluna Saldo (verde #084b24, editável ao clicar)
     const tdSaldo = document.createElement("td");
     tdSaldo.className = "cell-valor valor-saldo";
